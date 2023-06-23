@@ -29,3 +29,20 @@ kullanarak belirli bir mesafedeki bir kişiyi tespit eder ve kişi tespit edildi
 * Bu hesaplanan mesafe değeri geri döndürülür.
 
 ## 2. Uygulama Çalışma Prensibi
+### 2.1. 	Bluetooth Bağlantı İşlemleri
+Sistem, kullanıcı Bluetooth'a Bağlan tuşuna (Bluetooth_device_listing) bastığında, .BeforePicking fonksiyonunu aktifleştirerek bluetooth cihazlarını listelemektedir. Listelenen cihazlar arasından bir seçim yapıldığında, bu cihaza bağlanma işlemi gerçekleşir ve 'Bağlı Değil' (Statelabel) ifadesi 'Bağlandı' ifadesine dönüşerek mavi renkte gösterilir. Kullanıcı 'Bağlantıyı Kes' tuşuna (Disconnect_button) bastığında ise Bluetooth bağlantısı kesilir, Statelabel metni 'Bağlı Değil' olarak güncellenir ve bu ifade kırmızı renkte gösterilir.
+### 2.2. 	Zamanlayıcı (Timer) Kullanımı
+Sistem içerisinde iki adet zamanlayıcı bulunmaktadır. İlk zamanlayıcı, bluetooth üzerinden veri gelip gelmediğini kontrol etmek ve alarm durumlarında ses çalmayı başlatmak veya durdurmak için kullanılır. Bu zamanlayıcının tetikleme süresi 100 milisaniyedir. İkinci zamanlayıcı ise, bir mesaj gönderildikten sonra aynı mesajın tekrar gönderilmesini engellemek ve otomatik sıfırlamak için kullanılır. Bu zamanlayıcının tetikleme süresi 1.000.000 milisaniye, yani yaklaşık 17 dakikadır.
+### 2.3. 	Mesajlaşma (Texting) Özelliği
+Sistem, gelen mesajları okuma ve mesaj gönderme işlemlerini gerçekleştirmek için texting özelliğini kullanır. Bu işlev, SendSMS fonksiyonu tarafından yerine getirilir. Bu fonksiyon, global değişkenler aracılığıyla telefon numarası ve mesajı alır ve mesaj gönderme işlemini gerçekleştirir. Ardından, bu mesajı belirtilen telefon numarasına gönderir ve kullanıcının sistemin bir hareket tespit ettiği hakkında mesajla geri bildirim yapmasını talep eder: "Someone entered your house! If it is you: (1) or it is not you (2) answer this with number only." Mesajın gönderildiği bilgisini "message_text" adlı metin alanına yazdırır ve bu metnin rengini yeşile çevirir.
+### 2.4. 	Zamanlayıcı-1 (Timer1) Detayları
+Timer1, kodun ana kısmını oluşturur. Sürekli olarak bağlandığı bluetooth cihazından gelen verinin "k" harfi olup olmadığını kontrol eder. Eğer gelen veri "k" ise ve sms gönderme kilidi açık ise, mesaj gönderme işlemi gerçekleştirilir. Ancak, SMS gönderme kilidi kapalı ise, sistem yalnızca alarm moduna geçer ve bir geri bildirim gelene kadar bluetooth üzerinden veri almayı durdurur. Alınan veriye göre, "inputtext" metnini belirli renklere dönüştürür:
+* Yeşil: Veri alındı ve alınan veri "k"
+* Kırmızı: Veri alındı ancak alınan veri "k" harfi değil
+* Sarı: Veri alınamadı
+Eğer alarm modu veya güvenli mod değişkenlerinde bir değişiklik olursa, manuel müdahale veya SMS geri bildirimi dışında bir durumda sistem veri almayı durdurur.
+### 2.5. 	SMS Geri Bildirim İşlemleri
+Texting özelliğinin alt birimi olan .MessageReceived kısmı, SMS geri bildirim işlemlerini gerçekleştirir. Bu fonksiyon, bir mesaj alındığında aktif hale gelir ve mesajın okunmasını, ve okunan mesaja göre işlemler yapılmasını sağlar. Fonksiyon, öncelikle telefon numarasının global telefon numarası ile aynı olup olmadığını kontrol eder. Eğer numaralar aynı ise ve gelen mesajın içeriğinde kullanıcının ya da bir yakınının evde olduğunu belirten seçenek (1) seçilmişse, closealarmmode fonksiyonu çağrılır ve bluetooth üzerinden "s" harfi gönderilerek alarm kapatılır. Eğer gelen mesajda giren kişinin kullanıcı olmadığını belirten seçenek (2) seçilmişse, openalarmmode fonksiyonu çağrılır, bluetooth üzerinden "a" harfi gönderilir ve alarm çalmaya başlar.
+## 3.	Sistemdeki Ek Özellikler
+Sistemin geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmiştir. Bunlar arasında manuel mesaj gönderme tuşu, güvenli modu sıfırlama tuşu, manuel alarmı açma tuşu ve manuel alarmı kapatma tuşları bulunur. Bu tuşlar, anlatılan işlevlerin direkt olarak tetiklenmesini sağlar ve bu sayede geliştirme sürecine katkıda bulunur.
+## 4.	Devre Şeması
