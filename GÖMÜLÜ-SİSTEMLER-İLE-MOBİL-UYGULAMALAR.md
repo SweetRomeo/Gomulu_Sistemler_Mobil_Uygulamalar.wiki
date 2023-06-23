@@ -46,3 +46,26 @@ Texting özelliğinin alt birimi olan .MessageReceived kısmı, SMS geri bildiri
 ## 3.	Sistemdeki Ek Özellikler
 Sistemin geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmiştir. Bunlar arasında manuel mesaj gönderme tuşu, güvenli modu sıfırlama tuşu, manuel alarmı açma tuşu ve manuel alarmı kapatma tuşları bulunur. Bu tuşlar, anlatılan işlevlerin direkt olarak tetiklenmesini sağlar ve bu sayede geliştirme sürecine katkıda bulunur.
 ## 4.	Devre Şeması
+![Devre Şeması](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_1.jpg)
+## 5.	Uygulama Arayüzü
+### 5.1. 	Arayüz tasarım kısmı
+![MIT App İnventor 2 Tasarım Kısmı](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_2.jpg)
+### 5.2. 	Uygulamanın kullanımdaki arayüzü
+![Uygulama Tasarım Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_3.jpg)
+## 6.	Uygulama Kodları
+### 6.1.	Bluetooth bağlanma ve bağlantıyı kesme butonları
+![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_4.jpg)
+### 6.2.	Alarm fonksiyonları
+![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_5.jpg)
+### 6.3.	SMS alma ve SMS ile işlem yapma fonksiyonu
+![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_6.jpg)
+### 6.4.	Ana timer fonksiyonu
+![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_7.jpg)
+### 6.5.	Global veriler
+![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_8.jpg)
+### 6.6.	Geliştirici butonları ve özellikleri
+![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_9.jpg)
+### 6.7.	Güvenli modu sıfırlama fonksiyonu
+![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_10.jpg)
+### 6.8.	SMS gönderme fonksiyonu
+![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_11.jpg)
