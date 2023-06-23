@@ -1,5 +1,3 @@
-# GÖMÜLÜ SİSTEMLER İLE MOBİL UYGULAMALAR
-
 ## 1. STM32 Çalışma Prensibi
 
 STM32 mikrodenetleyici için yazılan kod bir HC-06 Bluetooth modülü ve bir ultrasonik sensör 
