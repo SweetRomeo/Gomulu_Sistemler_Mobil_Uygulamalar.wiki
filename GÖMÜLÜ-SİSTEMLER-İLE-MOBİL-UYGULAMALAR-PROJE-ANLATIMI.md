@@ -1,4 +1,4 @@
-1. Projenin Amacı ve Özeti 
+## 1. Projenin Amacı ve Özeti 
 Projede, STM32 mikrodenetleyici, HC-06 Bluetooth modülü ve bir ultrasonik sensör kullanılarak belirli bir mesafedeki bir kişiyi tespit eden bir sistem tasarlanmıştır. 
 Kişi tespit edildiğinde, sistem Bluetooth üzerinden telefona veri gönderilmektedir. Sistem, kullanıcının Bluetooth'a bağlan tuşuna bastığında, bluetooth cihazlarını listelemekte ve kullanıcının seçim yapmasını beklemektedir. 
 Seçilen cihaza bağlanma işlemi gerçekleştirilir ve 'Bağlı Değil' ifadesi 'Bağlandı' ifadesine dönüşür. Kullanıcı 'Bağlanmayı Kes' tuşuna bastığında ise Bluetooth bağlantısı kesilmektedir.
