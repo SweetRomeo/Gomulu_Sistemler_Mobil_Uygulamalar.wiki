@@ -66,7 +66,7 @@ Sistemin geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmiş
 
 ### 5.1. Devre Elemanları
 
-#### 5.1.1. STM32 
+#### 5.1.1. STM32f429I-DISC1
 
 #### 5.1.2. Bluetooth Modülü
 
