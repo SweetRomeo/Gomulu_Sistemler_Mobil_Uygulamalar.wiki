@@ -107,7 +107,26 @@ Buzzer'ın kontrolü, Bluetooth üzerinden gelen verilere bağlı. 'a' karakteri
 
 ![Buzzer](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_15.jpg)
 
-## 6.	Uygulama Arayüzü
+## 6.	Arduino IDE Kurulumu
+
+Öncelikle aşağıdaki JSON dosyasını Arduino IDE üzerine entegre etmeniz gerekiyor.
+"https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json"
+
+Bu JSON dosyasını Arduino IDE üzerinde "File" sonrasında çıkan menüden "Preferences..." tuşlarına basın.
+![Arduino_1](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/6fa956db5d6e3e55973550471070bde24084e561/media/photo_16.png)
+
+Açılan ekranda "Additional Board Manager URLs:" kısmındaki yere yukardaki linki yapıştırınız ve "OK"(OKEY) tuşuna basın.
+![Arduino_2](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/6fa956db5d6e3e55973550471070bde24084e561/media/photo_17.png)
+
+Sonrasında "Tools" kısmından "Board:" yazan kısma gelin ve "Board Manager..." kısmnını seçin.
+![Arduino_3](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/6fa956db5d6e3e55973550471070bde24084e561/media/photo_18.png)
+
+Soldan açılan ekranda "Filter your search..." kısmına stm32 yazın ve "STM32 MCU based boards" yazan kısmın "2.5.0" sürümünü seçip indirin.
+![Arduino_4](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/6fa956db5d6e3e55973550471070bde24084e561/media/photo_19.png)
+
+![Arduino_5](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/6fa956db5d6e3e55973550471070bde24084e561/media/photo_20.png)
+
+## 7.	Uygulama Arayüzü
 ### 6.1. 	Arayüz tasarım kısmı
 ![MIT App İnventor 2 Tasarım Kısmı](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_2.jpg)
 ### 6.2. 	Uygulamanın kullanımdaki arayüzü
