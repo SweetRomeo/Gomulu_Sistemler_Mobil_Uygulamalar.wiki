@@ -42,7 +42,7 @@ kullanarak belirli bir mesafedeki bir kişiyi tespit eder ve kişi tespit edildi
 
 * Gerekli kütüphaneler dahil edilmeli ve değişkenler doğru bir şekilde tanımlanmalıdır.
 * Gerekli pinlerin giriş ve çıkış olarak ayarlanması gerekmektedir.
-* Sistem; kullanıcı "Bluetooth'a Bağlan" tuşuna bastığında, .BeforePicking fonksiyonunu aktif hale getirerek bluetooth cihazlarını listelenmelidir.
+* Sistem; kullanıcı "Bluetooth'a Bağlan" tuşuna bastığında, .BeforePicking fonksiyonunu aktif hale getirerek bluetooth cihazları listelenmelidir.
 
 ## 3. Uygulama Çalışma Prensibi
 ### 3.1. 	Bluetooth Bağlantı İşlemleri
@@ -85,3 +85,8 @@ Sistemin geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmiş
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_10.jpg)
 ### 7.8.	SMS gönderme fonksiyonu
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_11.jpg)
+
+## 8. Projenin Hedef Kitlesi 
+
+Bu projenin hedef kitlesi, Bluetooth ve mobil uygulamalarla entegre bir alarm sistemi kullanmak isteyen kişilerdir. Bu sistem, kullanıcının Bluetooth'a Bağlan tuşuna basarak çalışmaya başlar ve belirli bir mesafedeki bir kişiyi tespit eder. Kişi tespit edildiğinde, Bluetooth üzerinden telefona veri gönderilir. Bu, evlerini veya iş yerlerini izlemek isteyen bireyler için kullanışlı olabilir. Ayrıca, bu tür bir sistem, belirli bir mesafeye giren kişileri tespit etmek isteyen güvenlik hizmetleri veya benzeri kuruluşlar tarafından da kullanılabilir. Sistem, bir mesaj gelen kutusunu kullanarak kullanıcıya geri bildirim sağlar. Kullanıcı, gelen bir mesajı yanıtlayarak sistemin alarm durumunu kontrol edebilir. Bu sistem, kullanıcıların evlerini veya iş yerlerini izlemelerine yardımcı olacak bir dizi özellik sunar. Örneğin, sistem, bir kişinin belirli bir mesafeye girdiğini tespit eder ve bu bilgiyi kullanıcıya iletir. Kullanıcı, bu bilgiye dayanarak sistemin alarm durumunu kontrol edebilir. Sistem ayrıca, kullanıcının evde olup olmadığını belirlemek için SMS geri bildirimini kullanır. Kullanıcı, bir mesajı yanıtlayarak sistemin alarm durumunu kontrol edebilir. Bu özellik, kullanıcının evde olmadığı durumlarda ek güvenlik sağlar. Sonuç olarak, bu projenin hedef kitlesi, evlerini veya iş yerlerini izlemek ve kontrol etmek isteyen, teknolojiye aşina olan ve mobil uygulamalarla entegre bir alarm sistemi kullanmayı tercih eden bireyler olabilir. Bu kişiler, evlerini veya iş yerlerini izlerken ek güvenlik ve kontrol sağlamak için bu tür bir sistemi kullanabilirler.
+
