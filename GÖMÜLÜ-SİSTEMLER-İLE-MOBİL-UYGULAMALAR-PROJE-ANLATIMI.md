@@ -71,14 +71,37 @@ Sistemin geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmiş
 STM32F429 mikrodenetleyici, STMicroelectronics tarafından üretilen yüksek performanslı bir Arm Cortex-M4 32-bit RISC çekirdeği üzerinde çalışan bir mikrodenetleyici ailesidir. 180 MHz'ye kadar çalışabilir ve dahili FPU (Floating Point Unit) içerir, bu da işlemciye karmaşık matematiksel hesaplamaları hızlı ve verimli bir şekilde gerçekleştirme yeteneği sağlar.
 STM32F429 1 ila 2 MB dahili Flash belleğe, 256KB dahili SRAM'e, gelişmiş DMA (Direct Memory Access) özelliklerine, çeşitli timerlar ve interruptlara, geniş bir aralıkta USB OTG, CAN, I2C, SPI, UART/USART, SDIO ve Ethernet dahil olmak üzere hızlı ve esnek iletişim arabirimlerine, grafik işleme yetenekleri için bir LCD-TFT kontrolörü ve Chrom-ART Accelerator'a, düşük güç tüketimi ve yüksek enerji verimliliği için çeşitli güç tasarrufu modlarına,
 mikrodenetleyicinin daha fazla bellek eklemesini sağlayan dış bellek arabirimine, ADC, DAC ve op-amp'ler dahil olmak üzere çeşitli analog bileşenlere sahiptir. 
-Bunun dışında STM32F429, endüstriyel kontrol, medikal uygulamalar, IoT projeleri ve daha birçok alanda geniş bir uygulama yelpazesi sunar. Bu projede ise bir HC-06 Bluetooth modülü ve bir ultrasonik sensör kullanarak belirli bir mesafedeki bir kişiyi tespit edecek ve kişi tespit edildiğinde Bluetooth üzerinden telefona veri gönderecek bir sistem tasarlanmıştır. 
+Bunun dışında STM32F429, endüstriyel kontrol, medikal uygulamalar, IoT projeleri ve daha birçok alanda geniş bir uygulama yelpazesi sunar. Bu projede ise STM32 mikrodenetleyicinin bir mobil uygulama ile entegrasyonu sağlanarak bir alarm sistemi tasarlanmıştır. STM32'nin, HC-06 Bluetooth modülü ve bir ultrasonik sensör kullanılarak belirli bir mesafedeki bir kişiyi tespit etmesi ve kişi tespit edildiğinde Bluetooth üzerinden telefona veri göndermesi sağlanmıştır.
 
-![STM32F429](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_12.png)
+![STM32F429](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/2a2267fa95af76d21ba5dc081f90deea5625c92e/media/photo_12.png)
+
 #### 5.1.2. Bluetooth Modülü
-![Bluetooth Modülü](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_13.jpg)
+
+HC-06, genellikle Arduino ve benzeri hobi projelerinde kullanılan küçük ve ucuz bir Bluetooth modülüdür. Bu modül, kablosuz seri iletişim kurmayı sağlar. HC-06 bir köle (slave) Bluetooth modülüdür, bu da onun sadece bir Bluetooth ana cihazına (master) bağlanabileceği anlamına gelir. HC-06, Bluetooth 2.0 EDR (Enhanced Data Rate) standardını kullanır ve 2.4GHz ISM bandında çalışır. Modülasyon metodu olarak Gauss frekans-Shift Keying (GFSK) teknolojisini kullanır. Asenkron iletim hızı maksimum 2.1 Mbps'ye kadar çıkabilirken, minimum iletim hızı 160 kbps'dir. Senkron iletim hızı ise hem gönderme hem de alımda 1 Mbps'dir. Güvenlik açısından, HC-06 kimlik doğrulama ve şifreleme özelliklerine sahiptir. Ayrıca, modül Bluetooth Serial Port (SPP) profilini destekler. Bu profil, seri port üzerinden veri iletimini emule etmek için kullanılır, bu sayede cihazlar arasında kablosuz veri iletimi mümkün olur. Bir HC-06 Bluetooth modülünün tipik bir kullanımı, Arduino veya başka bir mikrodenetleyici ile birleştirilerek, Bluetooth üzerinden seri veri gönderip almayı sağlamaktır. Bu, bir cep telefonunun veya bilgisayarın Arduino'daki bir programı kablosuz olarak kontrol etmesine olanak sağlar. HC-06 Bluetooth modülü bu devrede, STM32 mikrodenetleyici ile telefon arasında iletişim kurmak için kullanılır. Bu modül, STM32'nin PA9 ve PA10 pinlerine bağlanır, bu pinler Bluetooth modülünün RX ve TX hatlarına atanır.
+
+![HC-06 Bluetooth Modülü](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/dddea0161d7aaaa9cb0962b778d3f346fe0e65f8/media/photo_13.jpg)
+
 #### 5.1.3. Mesafe Sensörü
-![Mesafe Sensörü](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_14.jpg)
+
+SR-04 ultrasonik sensör, ses dalgalarını kullanarak bir objenin mesafesini ölçme yeteneğine sahip bir modüldür. Arduino, Raspberry Pi ve diğer mikrokontrolörlerle kullanılabilir. Ultrasonik sensörler genellikle robotik ve otomatik park sistemleri gibi uygulamalarda kullanılır. Bu sensörler, bir objenin ne kadar uzakta olduğunu ölçmek için ses dalgalarını kullanır. 
+SR-04 ultrasonik sensör, belirli özelliklere sahip bir cihazdır. Çalışma gerilimi 5V (DC) olan sensör, 2mA statik akım çeker. Mesafe ölçüm kapasitesi 2cm ile 400cm arasında değişir ve bu ölçümlerde 3mm hassasiyet sağlar. Ayrıca 15 derece ölçüm açısına sahiptir. Bu sensör, 40 kHz ultrasonik frekans kullanır. Modül boyutları ise 45mm x 20mm x 15mm'dir. SR-04 ultrasonik sensörün çalışma prensibi belirli bir düzene dayanır. Sensör, bir tetik sinyali aldığında, 40 kHz frekansında 8 döngülü bir ultrasonik dalga üretir. Bu dalga bir nesne ile çarpışır ve sensöre geri döner. Sensör, bu dönen dalganın "echo" sinyalini ölçer.
+
+Bu süre, ses dalgasının nesneye ulaşıp geri dönmesi için geçen toplam süredir. Ancak, nesnenin uzaklığını belirlemek için bu sürenin yalnızca yarısı kullanılır. Çünkü toplam süre, dalganın hem gitme hem de geri dönme süresini içerir.
+
+Ses hızı genellikle hava koşullarına bağlı olarak yaklaşık 343 m/s olarak bilinir. Dolayısıyla, sürenin ölçülmesiyle birlikte, "mesafe = hız x zaman" denklemi kullanılarak nesnenin sensöre olan uzaklığı hesaplanabilir. Bu işlem, sensörün objenin mesafesini sürekli olarak ölçebilmesi için tekrarlanır. Sensör, belirli bir mesafedeki bir kişiyi tespit etmek için kullanılır. Sensörün trig ve echo pinleri STM32'nin PG11 ve PG10 pinlerine atanır. 
+
+![SR-04 Mesafe Sensörü](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/2a2267fa95af76d21ba5dc081f90deea5625c92e/media/photo_14.jpg)
+
 #### 5.1.4. Buzzer
+
+Bu projede buzzer, bir alarm sistemi olarak kullanılıyor. STM32 mikrodenetleyici, bir HC-06 Bluetooth modülü ve bir ultrasonik sensör kullanarak belirli bir mesafedeki bir kişiyi tespit ediyor. Kişi tespit edildiğinde, Bluetooth üzerinden telefona veri gönderiliyor. Bu veri, bir alarm durumunu temsil ediyor.
+
+Buzzer'ın kontrolü, STM32 mikrodenetleyicinin ana döngüsünde gerçekleşiyor. Eğer ultrasonik sensör tarafından ölçülen mesafe belirli bir değerden (bu durumda 15 cm) küçükse, Bluetooth üzerinden bir veri gönderiliyor ve LED'in durumu değiştiriliyor. Eğer güvenli mod aktif değilse, alarm modu aktif hale getiriliyor. Eğer alarm modu aktifse veya güvenli mod pasifse, buzzer aktif hale getiriliyor.
+
+Bu durumda, buzzer, bir hareket tespit edildiğinde ve güvenli modun aktif olmadığı durumlarda alarm olarak çalışıyor. Buzzer'ın çalışması, bir kişinin belirli bir mesafeye girdiğini ve bu durumun güvenli olmadığını belirtiyor.
+
+Buzzer'ın kontrolü, Bluetooth üzerinden gelen verilere bağlı. 'a' karakteri alındığında güvenli mod devre dışı bırakılıyor, LED ve buzzer aktif hale getiriliyor. 's' karakteri alındığında güvenli mod aktif hale getiriliyor ve LED ile buzzer kapatılıyor.
+
 ![Buzzer](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_15.jpg)
 
 ## 6.	Uygulama Arayüzü
