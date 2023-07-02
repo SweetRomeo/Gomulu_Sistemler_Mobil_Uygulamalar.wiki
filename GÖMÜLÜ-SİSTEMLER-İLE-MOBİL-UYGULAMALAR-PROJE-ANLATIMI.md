@@ -67,7 +67,7 @@ Sistemin geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmiş
 ### 5.1. Devre Elemanları
 
 #### 5.1.1. STM32F429I-DISC1
-(https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_12.png)
+!(https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_12.png)
 
 #### 5.1.2. Bluetooth Modülü
 
