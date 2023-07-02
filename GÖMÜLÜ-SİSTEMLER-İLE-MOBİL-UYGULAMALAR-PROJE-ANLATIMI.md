@@ -1,71 +1,90 @@
-## 1. STM32 Çalışma Prensibi
+1. Projenin Amacı ve Özeti 
+Projede, STM32 mikrodenetleyici, HC-06 Bluetooth modülü ve bir ultrasonik sensör kullanılarak belirli bir mesafedeki bir kişiyi tespit eden bir sistem tasarlanmıştır. 
+Kişi tespit edildiğinde, sistem Bluetooth üzerinden telefona veri gönderilmektedir. Sistem, kullanıcının Bluetooth'a bağlan tuşuna bastığında, bluetooth cihazlarını listelemekte ve kullanıcının seçim yapmasını beklemektedir. 
+Seçilen cihaza bağlanma işlemi gerçekleştirilir ve 'Bağlı Değil' ifadesi 'Bağlandı' ifadesine dönüşür. Kullanıcı 'Bağlanmayı Kes' tuşuna bastığında ise Bluetooth bağlantısı kesilmektedir.
+Sistem içerisinde iki adet zamanlayıcı bulunmaktadır. İlk zamanlayıcı, bluetooth üzerinden veri gelip gelmediğini kontrol etmek ve alarm durumlarında ses çalmayı başlatmak veya durdurmak için kullanılmaktadır. 
+İkinci zamanlayıcı ise, bir mesaj gönderildikten sonra aynı mesajın tekrar gönderilmesini engellemek ve otomatik sırlamak için; sistem, gelen mesajları okuma ve mesaj gönderme işlemlerini gerçekleştirmek için texting özelliğini kullanmaktadır. 
+Bu işlev, SendSMS fonksiyonu tarafından yerine getirilmektedir. Bu fonksiyon, global değişkenler aracılığıyla telefon numarası ve mesajı alır ve mesaj gönderme işlemini gerçekleştirmektedir.
+Sistem, geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmektedir. Bunlar arasında manuel mesaj gönderme tuşu, güvenli modu sırlama tuşu, manuel alarmı açma tuşu ve manuel alarmı kapatma tuşları bulunmaktadır.
+
+## 2. STM32 Çalışma Prensibi
 
 STM32 mikrodenetleyici için yazılan kod bir HC-06 Bluetooth modülü ve bir ultrasonik sensör 
 kullanarak belirli bir mesafedeki bir kişiyi tespit eder ve kişi tespit edildiğinde Bluetooth 
 üzerinden telefona veri gönderir. 
 
-### 1.1. Kütüphane ve Değişkenlerin Tanımlanması:
+### 2.1. Kütüphane ve Değişkenlerin Tanımlanması:
 * Gerekli kütüphaneler dahil edilir. Bu durumda, "SoftwareSerial" kütüphanesi Bluetooth modülü ile ileƟşim kurmak için kullanılır.
 * HC-06 Bluetooth modülünün RX ve TX hatlarına STM32'nin PA9 ve PA10 pinleri atanır. 
 * Ultrasonik sensörün trig ve echo pinleri STM32'nin PG11 ve PG10 pinlerine atanır. 
 * Buton girişi için PA0 pinini, LED çıkışı için ise PG13 pinini kullanırız. Mesafe ölçümleri için, buzzer kontrolü için ve sistem modlarını kontrol etmek için kullanılan değişkenler tanımlanır.
 
-### 1.2. Başlangıç Ayarları: 
+### 2.2. Başlangıç Ayarları: 
 * 'setup()' fonksiyonu içerisinde seri haberleşme başlatılır.
 * Gerekli pinlerin giriş ve çıkış olarak ayarlanır. 
 * LED ve buzzer ilk olarak düşük (kapalı) duruma getirilir.
 
-### 1.3. Ana Döngü İşlemleri: 
+### 2.3. Ana Döngü İşlemleri: 
 * 'loop()' fonksiyonu, Bluetooth üzerinden gelen verileri kontrol eder. 
 * 'a' karakteri alındığında güvenli mod devre dışı bırakılır, LED ve buzzer akƟfleşƟrilir.
 * 's' karakteri alındığında güvenli mod akƟfleşƟrilir ve LED ile buzzer kapaƨlır.
 * Ultrasonik sensör taraķndan ölçülen mesafe belirli bir değerden (bu durumda 15 cm) küçükse, Bluetooth üzerinden bir veri gönderilir ve LED'in durumu değişƟrilir.
 * Eğer güvenli mod akƟf değilse, alarm modu akƟf hale geƟrilir.
 * Eğer alarm modu akƟfse veya güvenli mod pasifse, buzzer akƟf hale geƟrilir.
-### 1.4. Mesafe Ölçümü: 
+
+### 2.4. Mesafe Ölçümü: 
 * 'mesureDist()' fonksiyonu, ultrasonik sensörün mesafeyi ölçmek için kullanılır. 
 * Sinyal göndermek için trigPin yüksek duruma geƟrilir ve ardından düşük duruma geƟrilir.
 * EchoPin'in aldığı süre, ses dalgasının gidiş-dönüş süresine dayalı olarak mesafeyi hesaplamak için kullanılır. 
 * Bu hesaplanan mesafe değeri geri döndürülür.
 
-## 2. Uygulama Çalışma Prensibi
-### 2.1. 	Bluetooth Bağlantı İşlemleri
+## 2.5 STM32 Kullanılırken Dikkat Edilmesi Gerekenler
+	Gerekli kütüphaneler dahil edilmeli ve değişkenler doğru bir şekilde tanımlanmalıdır.
+	Gerekli pinlerin giriş ve çıkış olarak ayarlanması gerekmektedir.
+	Bluetooth üzerinden gelen verileri kontrol etmek için 'loop()' fonksiyonu kullanılmalıdır.
+	Mesafe ölçümü için 'mesureDist()' fonksiyonu kullanılmalıdır.
+	Sistem, kullanıcı Bluetooth'a Bağlan tuşuna basığında, .BeforePicking fonksiyonunu aktif hale getirerek bluetooth cihazlarını listelemektedir.
+	Sistem içerisinde iki adet zamanlayıcı bulunmaktadır. İlk zamanlayıcı, bluetooth üzerinden veri gelip gelmediğini kontrol etmek ve alarm durumlarında ses çalmayı başlatmak veya durdurmak için kullanılır.
+	Sistem, gelen mesajları okuma ve mesaj gönderme işlemlerini gerçekleştirmek için texting özelliğini kullanır.
+
+## 3. Uygulama Çalışma Prensibi
+### 3.1. 	Bluetooth Bağlantı İşlemleri
 Sistem, kullanıcı Bluetooth'a Bağlan tuşuna (Bluetooth_device_listing) bastığında, .BeforePicking fonksiyonunu aktifleştirerek bluetooth cihazlarını listelemektedir. Listelenen cihazlar arasından bir seçim yapıldığında, bu cihaza bağlanma işlemi gerçekleşir ve 'Bağlı Değil' (Statelabel) ifadesi 'Bağlandı' ifadesine dönüşerek mavi renkte gösterilir. Kullanıcı 'Bağlantıyı Kes' tuşuna (Disconnect_button) bastığında ise Bluetooth bağlantısı kesilir, Statelabel metni 'Bağlı Değil' olarak güncellenir ve bu ifade kırmızı renkte gösterilir.
-### 2.2. 	Zamanlayıcı (Timer) Kullanımı
+### 3.2. 	Zamanlayıcı (Timer) Kullanımı
 Sistem içerisinde iki adet zamanlayıcı bulunmaktadır. İlk zamanlayıcı, bluetooth üzerinden veri gelip gelmediğini kontrol etmek ve alarm durumlarında ses çalmayı başlatmak veya durdurmak için kullanılır. Bu zamanlayıcının tetikleme süresi 100 milisaniyedir. İkinci zamanlayıcı ise, bir mesaj gönderildikten sonra aynı mesajın tekrar gönderilmesini engellemek ve otomatik sıfırlamak için kullanılır. Bu zamanlayıcının tetikleme süresi 1.000.000 milisaniye, yani yaklaşık 17 dakikadır.
-### 2.3. 	Mesajlaşma (Texting) Özelliği
+### 3.3. 	Mesajlaşma (Texting) Özelliği
 Sistem, gelen mesajları okuma ve mesaj gönderme işlemlerini gerçekleştirmek için texting özelliğini kullanır. Bu işlev, SendSMS fonksiyonu tarafından yerine getirilir. Bu fonksiyon, global değişkenler aracılığıyla telefon numarası ve mesajı alır ve mesaj gönderme işlemini gerçekleştirir. Ardından, bu mesajı belirtilen telefon numarasına gönderir ve kullanıcının sistemin bir hareket tespit ettiği hakkında mesajla geri bildirim yapmasını talep eder: "Someone entered your house! If it is you: (1) or it is not you (2) answer this with number only." Mesajın gönderildiği bilgisini "message_text" adlı metin alanına yazdırır ve bu metnin rengini yeşile çevirir.
-### 2.4. 	Zamanlayıcı-1 (Timer1) Detayları
+### 3.4. 	Zamanlayıcı-1 (Timer1) Detayları
 Timer1, kodun ana kısmını oluşturur. Sürekli olarak bağlandığı bluetooth cihazından gelen verinin "k" harfi olup olmadığını kontrol eder. Eğer gelen veri "k" ise ve sms gönderme kilidi açık ise, mesaj gönderme işlemi gerçekleştirilir. Ancak, SMS gönderme kilidi kapalı ise, sistem yalnızca alarm moduna geçer ve bir geri bildirim gelene kadar bluetooth üzerinden veri almayı durdurur. Alınan veriye göre, "inputtext" metnini belirli renklere dönüştürür:
 * Yeşil: Veri alındı ve alınan veri "k"
 * Kırmızı: Veri alındı ancak alınan veri "k" harfi değil
 * Sarı: Veri alınamadı
 Eğer alarm modu veya güvenli mod değişkenlerinde bir değişiklik olursa, manuel müdahale veya SMS geri bildirimi dışında bir durumda sistem veri almayı durdurur.
-### 2.5. 	SMS Geri Bildirim İşlemleri
+### 3.5. 	SMS Geri Bildirim İşlemleri
 Texting özelliğinin alt birimi olan .MessageReceived kısmı, SMS geri bildirim işlemlerini gerçekleştirir. Bu fonksiyon, bir mesaj alındığında aktif hale gelir ve mesajın okunmasını, ve okunan mesaja göre işlemler yapılmasını sağlar. Fonksiyon, öncelikle telefon numarasının global telefon numarası ile aynı olup olmadığını kontrol eder. Eğer numaralar aynı ise ve gelen mesajın içeriğinde kullanıcının ya da bir yakınının evde olduğunu belirten seçenek (1) seçilmişse, closealarmmode fonksiyonu çağrılır ve bluetooth üzerinden "s" harfi gönderilerek alarm kapatılır. Eğer gelen mesajda giren kişinin kullanıcı olmadığını belirten seçenek (2) seçilmişse, openalarmmode fonksiyonu çağrılır, bluetooth üzerinden "a" harfi gönderilir ve alarm çalmaya başlar.
-## 3.	Sistemdeki Ek Özellikler
+## 4.	Sistemdeki Ek Özellikler
 Sistemin geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmiştir. Bunlar arasında manuel mesaj gönderme tuşu, güvenli modu sıfırlama tuşu, manuel alarmı açma tuşu ve manuel alarmı kapatma tuşları bulunur. Bu tuşlar, anlatılan işlevlerin direkt olarak tetiklenmesini sağlar ve bu sayede geliştirme sürecine katkıda bulunur.
-## 4.	Devre Şeması
+## 5.	Devre Şeması
 ![Devre Şeması](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_1.jpg)
-## 5.	Uygulama Arayüzü
-### 5.1. 	Arayüz tasarım kısmı
+## 6.	Uygulama Arayüzü
+### 6.1. 	Arayüz tasarım kısmı
 ![MIT App İnventor 2 Tasarım Kısmı](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_2.jpg)
-### 5.2. 	Uygulamanın kullanımdaki arayüzü
+### 6.2. 	Uygulamanın kullanımdaki arayüzü
 ![Uygulama Tasarım Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_3.jpg)
-## 6.	Uygulama Kodları
-### 6.1.	Bluetooth bağlanma ve bağlantıyı kesme butonları
+## 7.	Uygulama Kodları
+### 7.1.	Bluetooth bağlanma ve bağlantıyı kesme butonları
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_4.jpg)
-### 6.2.	Alarm fonksiyonları
+### 7.2.	Alarm fonksiyonları
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_5.jpg)
-### 6.3.	SMS alma ve SMS ile işlem yapma fonksiyonu
+### 7.3.	SMS alma ve SMS ile işlem yapma fonksiyonu
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_6.jpg)
-### 6.4.	Ana timer fonksiyonu
+### 7.4.	Ana timer fonksiyonu
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_7.jpg)
-### 6.5.	Global veriler
+### 7.5.	Global veriler
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_8.jpg)
-### 6.6.	Geliştirici butonları ve özellikleri
+### 7.6.	Geliştirici butonları ve özellikleri
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_9.jpg)
-### 6.7.	Güvenli modu sıfırlama fonksiyonu
+### 7.7.	Güvenli modu sıfırlama fonksiyonu
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_10.jpg)
-### 6.8.	SMS gönderme fonksiyonu
+### 7.8.	SMS gönderme fonksiyonu
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_11.jpg)
