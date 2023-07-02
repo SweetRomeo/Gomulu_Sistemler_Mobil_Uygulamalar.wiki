@@ -110,18 +110,22 @@ Buzzer'ın kontrolü, Bluetooth üzerinden gelen verilere bağlı. 'a' karakteri
 ## 6.	Arduino IDE Kurulumu
 
 Öncelikle aşağıdaki JSON dosyasını Arduino IDE üzerine entegre etmeniz gerekiyor.
-"https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json"
+https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
 
-Bu JSON dosyasını Arduino IDE üzerinde "File" sonrasında çıkan menüden "Preferences..." tuşlarına basın.
+* Bu JSON dosyasını Arduino IDE üzerinde "File" sonrasında çıkan menüden "Preferences..." tuşlarına basın.
+
 ![Arduino_1](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/6fa956db5d6e3e55973550471070bde24084e561/media/photo_16.png)
 
-Açılan ekranda "Additional Board Manager URLs:" kısmındaki yere yukardaki linki yapıştırınız ve "OK"(OKEY) tuşuna basın.
+* Açılan ekranda "Additional Board Manager URLs:" kısmındaki yere yukardaki linki yapıştırınız ve "OK"(OKEY) tuşuna basın.
+
 ![Arduino_2](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/6fa956db5d6e3e55973550471070bde24084e561/media/photo_17.png)
 
-Sonrasında "Tools" kısmından "Board:" yazan kısma gelin ve "Board Manager..." kısmnını seçin.
+* Sonrasında "Tools" kısmından "Board:" yazan kısma gelin ve "Boards Manager..." kısmnını seçin.
+
 ![Arduino_3](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/6fa956db5d6e3e55973550471070bde24084e561/media/photo_18.png)
 
-Soldan açılan ekranda "Filter your search..." kısmına stm32 yazın ve "STM32 MCU based boards" yazan kısmın "2.5.0" sürümünü seçip indirin.
+* Soldan açılan ekranda "Filter your search..." kısmına stm32 yazın ve "STM32 MCU based boards" yazan kısmın "2.5.0" sürümünü seçip indirin.
+
 ![Arduino_4](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/6fa956db5d6e3e55973550471070bde24084e561/media/photo_19.png)
 
 ![Arduino_5](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/6fa956db5d6e3e55973550471070bde24084e561/media/photo_20.png)
