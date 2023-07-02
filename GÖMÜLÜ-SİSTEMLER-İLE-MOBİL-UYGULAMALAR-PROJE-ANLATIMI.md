@@ -107,7 +107,9 @@ Buzzer'ın kontrolü, Bluetooth üzerinden gelen verilere bağlı. 'a' karakteri
 
 ![Buzzer](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_15.jpg)
 
-## 6.	Arduino IDE Kurulumu
+## 6.	Arduino Kodu 
+
+### 6.1. Arduino JSON Entegrasyonu 
 
 Öncelikle aşağıdaki JSON dosyasını Arduino IDE üzerine entegre etmeniz gerekiyor.
 https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
@@ -130,34 +132,43 @@ https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectron
 
 ![Arduino_5](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/6fa956db5d6e3e55973550471070bde24084e561/media/photo_20.png)
 
+### 6.2. STM32CUBEPROGRAMMER
+
+Aşağıdaki linkten ise stm32CubeProgrammer yazılımını bilgisayarınıza indirin.
+https://www.st.com/en/development-tools/stm32cubeprog.html
+
+![STM32CUBEPROGRAMMER](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/assets/76247074/354f1b42-3ea8-446a-9a3b-445c54d056f0)
+
+Şimdi Arduino kodlarını yüklemeye hazırız.
+
 ## 7.	Uygulama Arayüzü
-### 6.1. 	Arayüz tasarım kısmı
+### 7.1. 	Arayüz tasarım kısmı
 ![MIT App İnventor 2 Tasarım Kısmı](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_2.jpg)
-### 6.2. 	Uygulamanın kullanımdaki arayüzü
+### 7.2. 	Uygulamanın kullanımdaki arayüzü
 ![Uygulama Tasarım Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_3.jpg)
-## 7.	Uygulama Kodları
-### 7.1.	Bluetooth bağlanma ve bağlantıyı kesme butonları
+## 8.	Uygulama Kodları
+### 8.1.	Bluetooth bağlanma ve bağlantıyı kesme butonları
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_4.jpg)
-### 7.2.	Alarm fonksiyonları
+### 8.2.	Alarm fonksiyonları
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_5.jpg)
-### 7.3.	SMS alma ve SMS ile işlem yapma fonksiyonu
+### 8.3.	SMS alma ve SMS ile işlem yapma fonksiyonu
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_6.jpg)
-### 7.4.	Ana timer fonksiyonu
+### 8.4.	Ana timer fonksiyonu
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_7.jpg)
-### 7.5.	Global veriler
+### 8.5.	Global veriler
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_8.jpg)
-### 7.6.	Geliştirici butonları ve özellikleri
+### 8.6.	Geliştirici butonları ve özellikleri
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_9.jpg)
-### 7.7.	Güvenli modu sıfırlama fonksiyonu
+### 8.7.	Güvenli modu sıfırlama fonksiyonu
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_10.jpg)
-### 7.8.	SMS gönderme fonksiyonu
+### 8.8.	SMS gönderme fonksiyonu
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_11.jpg)
 /
-## 8. Projenin Hedef Kitlesi 
+## 9. Projenin Hedef Kitlesi 
 
 Bu projenin hedef kitlesi, Bluetooth ve mobil uygulamalarla entegre bir alarm sistemi kullanmak isteyen kişilerdir. Bu sistem, kullanıcının Bluetooth'a Bağlan tuşuna basarak çalışmaya başlar ve belirli bir mesafedeki bir kişiyi tespit eder. Kişi tespit edildiğinde, Bluetooth üzerinden telefona veri gönderilir. Bu, evlerini veya iş yerlerini izlemek isteyen bireyler için kullanışlı olabilir. Ayrıca, bu tür bir sistem, belirli bir mesafeye giren kişileri tespit etmek isteyen güvenlik hizmetleri veya benzeri kuruluşlar tarafından da kullanılabilir. Sistem, bir mesaj gelen kutusunu kullanarak kullanıcıya geri bildirim sağlar. Kullanıcı, gelen bir mesajı yanıtlayarak sistemin alarm durumunu kontrol edebilir. Bu sistem, kullanıcıların evlerini veya iş yerlerini izlemelerine yardımcı olacak bir dizi özellik sunar. Örneğin, sistem, bir kişinin belirli bir mesafeye girdiğini tespit eder ve bu bilgiyi kullanıcıya iletir. Kullanıcı, bu bilgiye dayanarak sistemin alarm durumunu kontrol edebilir. Sistem ayrıca, kullanıcının evde olup olmadığını belirlemek için SMS geri bildirimini kullanır. Kullanıcı, bir mesajı yanıtlayarak sistemin alarm durumunu kontrol edebilir. Bu özellik, kullanıcının evde olmadığı durumlarda ek güvenlik sağlar. Sonuç olarak, bu projenin hedef kitlesi, evlerini veya iş yerlerini izlemek ve kontrol etmek isteyen, teknolojiye aşina olan ve mobil uygulamalarla entegre bir alarm sistemi kullanmayı tercih eden bireyler olabilir. Bu kişiler, evlerini veya iş yerlerini izlerken ek güvenlik ve kontrol sağlamak için bu tür bir sistemi kullanabilirler.
 
-## 9. Projenin Akademik Katkıları
+## 10. Projenin Akademik Katkıları
 
 Bu proje, STM32 mikrodenetleyici kullanarak mobil uygulamalarla entegre bir alarm sistemi tasarımı üzerine bir çalışmadır. Projenin akademik katkıları, TÜBİTAK 1005 formatında oluşturulmuş bir projeye benzer şekilde, teknoloji ve güvenlik alanlarında önemli bir yer tutar. Çeşitli teknolojik bileşenlerin entegrasyonu ve bu bileşenlerin etkileşimlerinin anlaşılmasına yardımcı olur. 
 
