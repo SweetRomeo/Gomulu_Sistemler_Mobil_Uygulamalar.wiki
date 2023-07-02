@@ -5,7 +5,7 @@ kullanarak belirli bir mesafedeki bir kişiyi tespit eder ve kişi tespit edildi
 üzerinden telefona veri gönderir. 
 
 ### 1.1. Kütüphane ve Değişkenlerin Tanımlanması:
-* Gerekli kütüphaneler dahil edilir. Bu durumda, "SoŌwareSerial" kütüphanesi Bluetooth modülü ile ileƟşim kurmak için kullanılır.
+* Gerekli kütüphaneler dahil edilir. Bu durumda, "SoftwareSerial" kütüphanesi Bluetooth modülü ile ileƟşim kurmak için kullanılır.
 * HC-06 Bluetooth modülünün RX ve TX hatlarına STM32'nin PA9 ve PA10 pinleri atanır. 
 * Ultrasonik sensörün trig ve echo pinleri STM32'nin PG11 ve PG10 pinlerine atanır. 
 * Buton girişi için PA0 pinini, LED çıkışı için ise PG13 pinini kullanırız. Mesafe ölçümleri için, buzzer kontrolü için ve sistem modlarını kontrol etmek için kullanılan değişkenler tanımlanır.
