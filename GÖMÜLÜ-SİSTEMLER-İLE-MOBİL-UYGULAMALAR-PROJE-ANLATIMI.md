@@ -67,6 +67,12 @@ Sistemin geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmiş
 ### 5.1. Devre Elemanları
 
 #### 5.1.1. STM32F429I-DISC1
+
+STM32F429 mikrodenetleyici, STMicroelectronics tarafından üretilen yüksek performanslı bir Arm Cortex-M4 32-bit RISC çekirdeği üzerinde çalışan bir mikrodenetleyici ailesidir. 180 MHz'ye kadar çalışabilir ve dahili FPU (Floating Point Unit) içerir, bu da işlemciye karmaşık matematiksel hesaplamaları hızlı ve verimli bir şekilde gerçekleştirme yeteneği sağlar.
+STM32F429 1 ila 2 MB dahili Flash belleğe, 256KB dahili SRAM'e, gelişmiş DMA (Direct Memory Access) özelliklerine, çeşitli timerlar ve interruptlara, geniş bir aralıkta USB OTG, CAN, I2C, SPI, UART/USART, SDIO ve Ethernet dahil olmak üzere hızlı ve esnek iletişim arabirimlerine, grafik işleme yetenekleri için bir LCD-TFT kontrolörü ve Chrom-ART Accelerator'a, düşük güç tüketimi ve yüksek enerji verimliliği için çeşitli güç tasarrufu modlarına,
+mikrodenetleyicinin daha fazla bellek eklemesini sağlayan dış bellek arabirimine, ADC, DAC ve op-amp'ler dahil olmak üzere çeşitli analog bileşenlere sahiptir. 
+Bunun dışında STM32F429, endüstriyel kontrol, medikal uygulamalar, IoT projeleri ve daha birçok alanda geniş bir uygulama yelpazesi sunar. Bu projede ise bir HC-06 Bluetooth modülü ve bir ultrasonik sensör kullanarak belirli bir mesafedeki bir kişiyi tespit edecek ve kişi tespit edildiğinde Bluetooth üzerinden telefona veri gönderecek bir sistem tasarlanmıştır. 
+
 ![STM32F429](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_12.png)
 #### 5.1.2. Bluetooth Modülü
 ![Bluetooth Modülü](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_13.jpg)
