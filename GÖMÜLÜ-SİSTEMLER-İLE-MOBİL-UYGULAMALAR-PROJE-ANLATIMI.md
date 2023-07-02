@@ -63,6 +63,17 @@ Texting özelliğinin alt birimi olan .MessageReceived kısmı, SMS geri bildiri
 Sistemin geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmiştir. Bunlar arasında manuel mesaj gönderme tuşu, güvenli modu sıfırlama tuşu, manuel alarmı açma tuşu ve manuel alarmı kapatma tuşları bulunur. Bu tuşlar, anlatılan işlevlerin direkt olarak tetiklenmesini sağlar ve bu sayede geliştirme sürecine katkıda bulunur.
 ## 5.	Devre Şeması
 ![Devre Şeması](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_1.jpg)
+
+### 5.1. Devre Elemanları
+
+#### 5.1.1. STM32 
+
+#### 5.1.2. Bluetooth Modülü
+
+#### 5.1.3. Mesafe Sensörü
+
+#### 5.1.4. Buzzer
+
 ## 6.	Uygulama Arayüzü
 ### 6.1. 	Arayüz tasarım kısmı
 ![MIT App İnventor 2 Tasarım Kısmı](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_2.jpg)
