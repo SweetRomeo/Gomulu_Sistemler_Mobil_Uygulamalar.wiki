@@ -40,13 +40,13 @@ kullanarak belirli bir mesafedeki bir kişiyi tespit eder ve kişi tespit edildi
 
 ### 2.5 STM32 Kullanılırken Dikkat Edilmesi Gerekenler
 
-*Gerekli kütüphaneler dahil edilmeli ve değişkenler doğru bir şekilde tanımlanmalıdır.
-*Gerekli pinlerin giriş ve çıkış olarak ayarlanması gerekmektedir.
-*Bluetooth üzerinden gelen verileri kontrol etmek için 'loop()' fonksiyonu kullanılmalıdır.
-*Mesafe ölçümü için 'mesureDist()' fonksiyonu kullanılmalıdır.
-*Sistem; kullanıcı "Bluetooth'a Bağlan" tuşuna bastığında, .BeforePicking fonksiyonunu aktif hale getirerek bluetooth cihazlarını listelenmelidir.
-*Sistem içerisinde iki adet zamanlayıcı bulunmalıdır: İlk zamanlayıcı, bluetooth üzerinden veri gelip gelmediğini kontrol etmek ve alarm durumlarında ses çalmayı başlatmak veya durdurmak için kullanılır.
-*Sistem, gelen mesajları okuma ve mesaj gönderme işlemlerini gerçekleştirmek için texting özelliğini kullanır.
+* Gerekli kütüphaneler dahil edilmeli ve değişkenler doğru bir şekilde tanımlanmalıdır.
+* Gerekli pinlerin giriş ve çıkış olarak ayarlanması gerekmektedir.
+* Bluetooth üzerinden gelen verileri kontrol etmek için 'loop()' fonksiyonu kullanılmalıdır.
+* Mesafe ölçümü için 'mesureDist()' fonksiyonu kullanılmalıdır.
+* Sistem; kullanıcı "Bluetooth'a Bağlan" tuşuna bastığında, .BeforePicking fonksiyonunu aktif hale getirerek bluetooth cihazlarını listelenmelidir.
+* Sistem içerisinde iki adet zamanlayıcı bulunmalıdır: İlk zamanlayıcı, bluetooth üzerinden veri gelip gelmediğini kontrol etmek ve alarm durumlarında ses çalmayı başlatmak veya durdurmak için kullanılır.
+* Sistem, gelen mesajları okuma ve mesaj gönderme işlemlerini gerçekleştirmek için texting özelliğini kullanır.
 
 ## 3. Uygulama Çalışma Prensibi
 ### 3.1. 	Bluetooth Bağlantı İşlemleri
