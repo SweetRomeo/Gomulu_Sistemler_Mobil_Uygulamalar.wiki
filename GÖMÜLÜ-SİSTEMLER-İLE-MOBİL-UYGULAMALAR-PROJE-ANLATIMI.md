@@ -3,7 +3,7 @@ Projede, STM32 mikrodenetleyici, HC-06 Bluetooth modülü ve bir ultrasonik sens
 Kişi tespit edildiğinde, sistem Bluetooth üzerinden telefona veri gönderilmektedir. Sistem, kullanıcının Bluetooth'a bağlan tuşuna bastığında, bluetooth cihazlarını listelemekte ve kullanıcının seçim yapmasını beklemektedir. 
 Seçilen cihaza bağlanma işlemi gerçekleştirilir ve 'Bağlı Değil' ifadesi 'Bağlandı' ifadesine dönüşür. Kullanıcı 'Bağlanmayı Kes' tuşuna bastığında ise Bluetooth bağlantısı kesilmektedir.
 Sistem içerisinde iki adet zamanlayıcı bulunmaktadır. İlk zamanlayıcı, bluetooth üzerinden veri gelip gelmediğini kontrol etmek ve alarm durumlarında ses çalmayı başlatmak veya durdurmak için kullanılmaktadır. 
-İkinci zamanlayıcı ise, bir mesaj gönderildikten sonra aynı mesajın tekrar gönderilmesini engellemek ve otomatik sırlamak için; sistem, gelen mesajları okuma ve mesaj gönderme işlemlerini gerçekleştirmek için texting özelliğini kullanmaktadır. 
+İkinci zamanlayıcı ise, bir mesaj gönderildikten sonra aynı mesajın tekrar gönderilmesini engellemek ve otomatik sınırlamak için; sistem, gelen mesajları okuma ve mesaj gönderme işlemlerini gerçekleştirmek için texting özelliğini kullanmaktadır. 
 Bu işlev, SendSMS fonksiyonu tarafından yerine getirilmektedir. Bu fonksiyon, global değişkenler aracılığıyla telefon numarası ve mesajı alır ve mesaj gönderme işlemini gerçekleştirmektedir.
 Sistem, geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmektedir. Bunlar arasında manuel mesaj gönderme tuşu, güvenli modu sırlama tuşu, manuel alarmı açma tuşu ve manuel alarmı kapatma tuşları bulunmaktadır.
 
