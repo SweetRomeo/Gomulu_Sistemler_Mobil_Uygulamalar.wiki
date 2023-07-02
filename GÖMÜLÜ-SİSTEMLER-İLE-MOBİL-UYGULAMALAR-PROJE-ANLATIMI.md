@@ -71,9 +71,9 @@ Sistemin geliştirme aşamasını kolaylaştırmak için bazı tuşlar eklenmiş
 #### 5.1.2. Bluetooth Modülü
 ![Bluetooth Modülü](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_13.jpg)
 #### 5.1.3. Mesafe Sensörü
-![Mesafe Sensörü](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_13.jpg)
+![Mesafe Sensörü](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_14.jpg)
 #### 5.1.4. Buzzer
-![Buzzer](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_14.jpg)
+![Buzzer](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_15.jpg)
 
 ## 6.	Uygulama Arayüzü
 ### 6.1. 	Arayüz tasarım kısmı
