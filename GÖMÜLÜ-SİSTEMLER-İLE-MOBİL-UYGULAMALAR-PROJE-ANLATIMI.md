@@ -38,7 +38,7 @@ kullanarak belirli bir mesafedeki bir kişiyi tespit eder ve kişi tespit edildi
 * EchoPin'in aldığı süre, ses dalgasının gidiş-dönüş süresine dayalı olarak mesafeyi hesaplamak için kullanılır. 
 * Bu hesaplanan mesafe değeri geri döndürülür.
 
-## 2.5 STM32 Kullanılırken Dikkat Edilmesi Gerekenler
+### 2.5 STM32 Kullanılırken Dikkat Edilmesi Gerekenler
 
 *Gerekli kütüphaneler dahil edilmeli ve değişkenler doğru bir şekilde tanımlanmalıdır.
 *Gerekli pinlerin giriş ve çıkış olarak ayarlanması gerekmektedir.
