@@ -26,11 +26,11 @@ kullanarak belirli bir mesafedeki bir kişiyi tespit eder ve kişi tespit edildi
 
 ### 2.3. Ana Döngü İşlemleri: 
 * 'loop()' fonksiyonu, Bluetooth üzerinden gelen verileri kontrol eder. 
-* 'a' karakteri alındığında güvenli mod devre dışı bırakılır, LED ve buzzer akƟfleşƟrilir.
-* 's' karakteri alındığında güvenli mod akƟfleşƟrilir ve LED ile buzzer kapaƨlır.
-* Ultrasonik sensör taraķndan ölçülen mesafe belirli bir değerden (bu durumda 15 cm) küçükse, Bluetooth üzerinden bir veri gönderilir ve LED'in durumu değişƟrilir.
-* Eğer güvenli mod akƟf değilse, alarm modu akƟf hale geƟrilir.
-* Eğer alarm modu akƟfse veya güvenli mod pasifse, buzzer akƟf hale geƟrilir.
+* 'a' karakteri alındığında güvenli mod devre dışı bırakılır, LED ve buzzer aktifleştrilir.
+* 's' karakteri alındığında güvenli mod aktfleştirilir ve LED ile buzzer kapatılır.
+* Ultrasonik sensör tarafından ölçülen mesafe belirli bir değerden (bu durumda 15 cm) küçükse, Bluetooth üzerinden bir veri gönderilir ve LED'in durumu değiştirilir.
+* Eğer güvenli mod aktif değilse, alarm modu aktif hale getirilir.
+* Eğer alarm modu aktifse veya güvenli mod pasifse, buzzer aktif hale getirilir.
 
 ### 2.4. Mesafe Ölçümü: 
 * 'mesureDist()' fonksiyonu, ultrasonik sensörün mesafeyi ölçmek için kullanılır. 
