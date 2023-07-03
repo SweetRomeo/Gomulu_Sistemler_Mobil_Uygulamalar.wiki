@@ -177,22 +177,39 @@ https://www.st.com/en/development-tools/stm32cubeprog.html
 ![Uygulama Tasarım Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_3.jpg)
 ## 8.	Uygulama Kodları
 ### 8.1.	Bluetooth bağlanma ve bağlantıyı kesme butonları
+#### 8.1.1 BeforePicking
+Bu ilk bölüm, bir Bluetooth cihazı listesi oluşturur. Bluetooth cihazlarının tamamının ismi ve adresi, bir butona tıklanarak ekrana yazdırılır. Kullanıcı bir isme tıkladığında, seçim işlemi sonlanır ve seçilen değer hafızada tutulur.
+#### 8.1.2 AfterPicking
+Bu bölüm, kullanıcının seçtiği Bluetooth cihazına bağlanmayı sağlar. Bağlantı başarılı bir şekilde gerçekleştirildiğinde, "bağlı değil" ibaresi "bağlandı" olarak güncellenir ve yazının rengi maviye dönüştürülür.
+#### 8.1.3 Bağlantıyı Kesme
+Bu bölümde, bir butona basıldığında mevcut Bluetooth bağlantısı kesilir ve "bağlandı" ibaresi "bağlı değil" olarak güncellenir.
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_4.jpg)
 ### 8.2.	Alarm fonksiyonları
+#### 8.2.1 Closealarmmode
+Alarm kapama fonksiyonu çalıştırıldığında, "güvenli mod aktif" mesajı ekranda mavi renkte görüntülenir. Ardından global alarm ve güvenli mod değişkenleri belirlenen değerlere ayarlanır. Bluetooth üzerinden "s" harfi (İngilizce'deki "safe" kelimesinin baş harfi) gönderilir, bu sayede Arduino'nun da güvenli moda geçmesi sağlanır. Son olarak, alarm sesi susturulur ve alarm logosu ekrandan kaldırılır.
+#### 8.2.2 Openalarmmode
+Alarm açma fonksiyonu çalıştırıldığında, "alarm modu aktif" mesajı ekranda kırmızı renkte görüntülenir. Ardından global alarm ve güvenli mod değişkenleri belirlenen değerlere ayarlanır. Bluetooth üzerinden "a" harfi (İngilizce'deki "alarm" kelimesinin baş harfi) gönderilir, bu sayede Arduino'nun da alarm moda geçmesi sağlanır. Son olarak, alarm sesi aktifleştirilir ve alarm logosu ekranda görüntülenir.
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_5.jpg)
 ### 8.3.	SMS alma ve SMS ile işlem yapma fonksiyonu
+Mesaj alındığında bu fonksiyon devreye girer ve gelen numaranın güvenilir numara olup olmadığını kontrol eder. Eğer gelen numara güvenilir numara ise, mesajın içeriğine göre "closealarmmode" veya "openalarmmode" fonksiyonlarından birini çağırır. Eğer mesaj içeriği bu iki seçenek dışında bir değer ise, fonksiyon sonlanır.
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_6.jpg)
-### 8.4.	Ana timer fonksiyonu
+### 8.4.	Ana timer işlevi
+Ana timer işlevi, uygulamanın alarm moduna geçip geçmediğini kontrol eder. Eğer alarm modu aktif ise, bir ses çalar ve işlev sonlanır. Eğer alarm modu aktif değilse, ses susturulur ve güvenli mod aktif değilse veri alma işlemi gerçekleştirilir. Eğer veri alınabilirse, bu verinin "k" olup olmadığı kontrol edilir. Eğer veri "k" ise ve bir SMS gönderme işlemi daha önce yapılmamışsa, bir alarm sistemi çalıştırılır ve bir SMS gönderilir.
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_7.jpg)
 ### 8.5.	Global veriler
+Global veriler, fonksiyonların ve diğer işlevlerin birbiriyle bilgi alışverişi yapabilmesini sağlar.
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_8.jpg)
 ### 8.6.	Geliştirici butonları ve özellikleri
+Geliştirici butonları, geliştirme sürecinde yardımcı olması için konulmuş butonlardır. Bunlar, programın belirli işlevlerini doğrudan çalıştırarak işlemlerin doğru bir şekilde gerçekleştirilip gerçekleştirilmediğini test etmeye yardımcı olur.
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_9.jpg)
 ### 8.7.	Güvenli modu sıfırlama fonksiyonu
+Güvenli modu sıfırlama fonksiyonu, birden fazla yerde çağırıldığında sistemi açılış haline geri getirir.
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_10.jpg)
 ### 8.8.	SMS gönderme fonksiyonu
+SMS gönderme fonksiyonu, global olarak tanımlanan bir metni, yine global olarak tanımlanan bir numaraya gönderir. Bu sayede, geri bildirim almak için gerekli ilk adım gerçekleştirilmiş olur.
+
 ![Uygulama Kod Kısmı Görseli](https://raw.githubusercontent.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/main/media/photo_11.jpg)
-/
+
 ## 9. Projenin Hedef Kitlesi 
 
 Bu projenin hedef kitlesi, Bluetooth ve mobil uygulamalarla entegre bir alarm sistemi kullanmak isteyen kişilerdir. Bu sistem, kullanıcının Bluetooth'a Bağlan tuşuna basarak çalışmaya başlar ve belirli bir mesafedeki bir kişiyi tespit eder. Kişi tespit edildiğinde, Bluetooth üzerinden telefona veri gönderilir. Bu, evlerini veya iş yerlerini izlemek isteyen bireyler için kullanışlı olabilir. Ayrıca, bu tür bir sistem, belirli bir mesafeye giren kişileri tespit etmek isteyen güvenlik hizmetleri veya benzeri kuruluşlar tarafından da kullanılabilir. Sistem, bir mesaj gelen kutusunu kullanarak kullanıcıya geri bildirim sağlar. Kullanıcı, gelen bir mesajı yanıtlayarak sistemin alarm durumunu kontrol edebilir. Bu sistem, kullanıcıların evlerini veya iş yerlerini izlemelerine yardımcı olacak bir dizi özellik sunar. Örneğin, sistem, bir kişinin belirli bir mesafeye girdiğini tespit eder ve bu bilgiyi kullanıcıya iletir. Kullanıcı, bu bilgiye dayanarak sistemin alarm durumunu kontrol edebilir. Sistem ayrıca, kullanıcının evde olup olmadığını belirlemek için SMS geri bildirimini kullanır. Kullanıcı, bir mesajı yanıtlayarak sistemin alarm durumunu kontrol edebilir. Bu özellik, kullanıcının evde olmadığı durumlarda ek güvenlik sağlar. Sonuç olarak, bu projenin hedef kitlesi, evlerini veya iş yerlerini izlemek ve kontrol etmek isteyen, teknolojiye aşina olan ve mobil uygulamalarla entegre bir alarm sistemi kullanmayı tercih eden bireyler olabilir. Bu kişiler, evlerini veya iş yerlerini izlerken ek güvenlik ve kontrol sağlamak için bu tür bir sistemi kullanabilirler.
