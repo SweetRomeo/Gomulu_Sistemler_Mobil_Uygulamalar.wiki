@@ -107,6 +107,34 @@ Buzzer'ın kontrolü, Bluetooth üzerinden gelen verilere bağlı. 'a' karakteri
 
 ![Buzzer](https://github.com/SweetRomeo/Gomulu_Sistemler_Mobil_Uygulamalar/blob/bee053a0e3a0c10a40716f4d41dd20a8d097055e/media/photo_15.jpg)
 
+### 5.2. Devre Kurulumu
+
+#### 5.2.1. Bileşenleri Hazırlama
+
+Başlamadan önce tüm bileşenlerin yani Buzzer, Mesafe Sensörü, Bluetooth Modülü, beardboard, STM32F429I-DISC1 bileşnlerinden hepsinin hazır olduğunu kontrol edin. Her bir parçanın çalıştığından ve gerekli tüm kabloların, dirençlerin ve diğer bileşenlerin elinizin altında olduğundan emin olun.
+
+#### 5.2.2. Mikrodenetleyiciyle Başlama
+
+Öncelikle, STM32F429I-DISC1 mikrodenetleyicinizin üzerindeki pinlerin fonksiyonlarını kontrol edin. Bu bilgilere genellikle mikrodenetleyicinin teknik dokümantasyonundan ulaşabilirsiniz.
+
+#### 5.2.3. Buzzer'ı Bağlama
+
+Buzzer'ı bir dijital pin aracılığıyla kontrol edersiniz. Örneğin, mikrodenetleyicinizde bir buzzer için kullanılabilir bir dijital pin seçin ve buzzer'ın pozitif ucunu bu pine, diğer ucunu da mikrodenetleyicinin GND (ground) pinine bağlayın.
+
+#### 5.2.4. Mesafe Sensörü Bağlama
+
+Mesafe sensörü üzerinde bir giriş ve bir çıkış pini olacak şekilde 2 pin gerektirir. Bu pinler mikrodenetleyicinin dijital pinlerine bağlanmalıdır. Ayrıca sensörün güç kaynağı için GND ve Vcc pinlerini de mikrodenetleyicinize bağlamalısınız.
+
+#### 5.2.5. Bluetooth Modülü Bağlama
+
+Bluetooth modülünü bağlarken, TX (transmit) ve RX (receive) pinlerine ihtiyaç duyarsınız. Bu pinler mikrodenetleyicinizin uygun seri portlarına bağlanmalıdır. Ayrıca modülün GND ve Vcc pinlerini de mikrodenetleyicinize bağlamalısınız.
+
+#### 5.2.6. Kablolama
+
+Her şeyi breadboard üzerinde düzenleyin ve jumper kablolari kullanarak her bir bileşeni uygun pinlere bağlayın.
+
+Artık devremiz diğer işlemler için hazır hale geldi.
+
 ## 6.	Arduino Kodu 
 
 ### 6.1. Arduino JSON Entegrasyonu 
